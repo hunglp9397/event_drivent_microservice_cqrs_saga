@@ -38,3 +38,11 @@ spring:
             - Path=/api/order-history/**
           filters:
             - StripPrefix=1
+
+        # Sales Report Service routes (Materialized View Pattern)
+        - id: sales-report-service
+          uri: http://localhost:8085
+          predicates:
+            - Path=/api/sales-reports/**
+          filters:
+            - StripPrefix=1

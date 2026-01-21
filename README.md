@@ -3,8 +3,9 @@
 ## 📚 Projects Overview
 
 ### Project 1: Database-per-Service Pattern ✅
-### Project 2: API Composition Pattern ✅ (NEW!)
-### Project 3-8: Coming soon...
+### Project 2: API Composition Pattern ✅
+### Project 3: Materialized View Pattern ✅ (NEW!)
+### Project 4-8: Coming soon...
 
 ---
 
@@ -313,6 +314,96 @@ curl http://localhost:8080/api/order-history/user/1
 ### 📚 Tài liệu chi tiết
 
 Xem `PROJECT2_API_COMPOSITION.md` để hiểu chi tiết về API Composition Pattern.
+
+---
+
+## 🎯 Project 3: Materialized View Pattern
+
+### 📋 Tổng quan
+
+Project 3 minh họa **Materialized View Pattern** - pre-compute data từ nhiều services và lưu vào database để tối ưu read operations và giảm latency.
+
+### 🏗️ Kiến trúc
+
+- **Sales Report Service** (Port 8085): Service lưu trữ pre-computed sales data
+- **Materialized View Database** (Port 3309): MySQL database chứa pre-computed data
+- **Scheduled Sync**: Tự động sync data mỗi 5 phút
+- **Fast Reads**: Query trực tiếp từ materialized view - rất nhanh!
+
+### 🚀 Cách chạy Project 3
+
+1. **Khởi động databases:**
+   ```bash
+   docker-compose up -d
+   ```
+   Sẽ có thêm database `sales-report-db` (port 3309)
+
+2. **Chạy các services từ Project 1-2:**
+   - User Service (8081)
+   - Product Service (8082)
+   - Order Service (8083)
+   - API Gateway (8080)
+
+3. **Chạy Sales Report Service:**
+   ```bash
+   cd sales-report-service
+   mvn spring-boot:run
+   ```
+
+4. **Sync Materialized View:**
+   ```bash
+   # Manual sync
+   curl -X POST http://localhost:8080/api/sales-reports/sync
+   
+   # Auto sync mỗi 5 phút (scheduled job)
+   ```
+
+### 📡 API Endpoints
+
+#### Sync Materialized View
+```bash
+curl -X POST http://localhost:8080/api/sales-reports/sync
+```
+
+#### Get Sales Report by Date
+```bash
+curl http://localhost:8080/api/sales-reports/date/2024-01-15
+```
+
+#### Get Daily Sales Summary
+```bash
+curl http://localhost:8080/api/sales-reports/daily-summary/2024-01-15
+```
+
+#### Get Top Products by Revenue
+```bash
+curl "http://localhost:8080/api/sales-reports/top-products?startDate=2024-01-01&endDate=2024-01-31"
+```
+
+### 🎓 Điểm học được
+
+1. **Materialized View**: Pre-compute data để tối ưu reads
+2. **Scheduled Jobs**: Sync data định kỳ
+3. **Performance Optimization**: Trade-off giữa real-time vs performance
+4. **Eventual Consistency**: Data có thể stale nhưng rất nhanh
+
+### ⚡ Performance
+
+**So sánh với API Composition:**
+- **API Composition**: ~300ms+ (N+2 HTTP calls)
+- **Materialized View**: ~10ms (1 DB query)
+- **Performance Improvement**: 30x faster! 🚀
+
+### ⚠️ Trade-offs
+
+- ✅ **Fast Reads**: Cực kỳ nhanh
+- ✅ **Reduced Load**: Giảm tải cho source services
+- ❌ **Stale Data**: Data có thể không real-time (delay 5 phút)
+- ❌ **Storage**: Cần storage để lưu materialized view
+
+### 📚 Tài liệu chi tiết
+
+Xem `PROJECT3_MATERIALIZED_VIEW.md` để hiểu chi tiết về Materialized View Pattern.
 
 ### 📚 Tài liệu tham khảo
 

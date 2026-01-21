@@ -25,6 +25,7 @@
         <module>product-service</module>
         <module>order-service</module>
         <module>order-history-service</module>
+        <module>sales-report-service</module>
         <module>common</module>
     </modules>
 

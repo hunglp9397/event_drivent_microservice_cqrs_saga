@@ -52,7 +52,25 @@ services:
       timeout: 5s
       retries: 5
 
+  # Sales Report Service Database (Materialized View)
+  sales-report-db:
+    image: mysql:8.0
+    container_name: sales-report-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: salesreportdb
+    ports:
+      - "3309:3306"
+    volumes:
+      - sales-report-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 volumes:
   user-db-data:
   product-db-data:
-  order-db-data
+  order-db-data:
+  sales-report-db-data:
