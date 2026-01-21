@@ -28,6 +28,7 @@
         <module>sales-report-service</module>
         <module>product-cqrs-service</module>
         <module>notification-service</module>
+        <module>order-event-sourcing-service</module>
         <module>common</module>
     </modules>
 

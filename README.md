@@ -6,7 +6,10 @@
 ### Project 2: API Composition Pattern ✅
 ### Project 3: Materialized View Pattern ✅
 ### Project 4: CQRS Pattern ✅ (NEW!)
-### Project 5-8: Coming soon...
+### Project 5: Event-Driven (Kafka) ✅
+### Project 6: Transactional Outbox ✅
+### Project 7: Event Sourcing ✅ (NEW!)
+### Project 8: Saga Pattern (coming soon)
 
 ---
 

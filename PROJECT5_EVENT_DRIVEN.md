@@ -216,7 +216,7 @@ Notification Service (Async)
 
 ### Ưu điểm:
 - ✅ **Loose Coupling**: Services độc lập
-- ✅ **Resilience**: Events không bị mất nếu service down
+- ✅ **Resilience**: Events không bị mất nếu service down 
 - ✅ **Scalability**: Dễ scale từng service
 - ✅ **Performance**: Non-blocking
 

@@ -22,6 +22,9 @@ public class OrderService {
     
     @Autowired
     private OrderEventPublisher eventPublisher;
+    
+    @Autowired
+    private OutboxEventService outboxEventService;
 
     private final WebClient webClient;
 

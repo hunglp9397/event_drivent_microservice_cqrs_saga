@@ -17,10 +17,14 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
         format_sql: true
-
-spring:
   kafka:
     bootstrap-servers: localhost:9092
+    producer:
+      acks: all
+      enable-idempotence: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
 
 logging:
   level:
