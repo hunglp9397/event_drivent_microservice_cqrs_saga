@@ -61,3 +61,11 @@ spring:
             - Path=/api/cqrs/products/queries/**
           filters:
             - StripPrefix=2
+
+        # Notification Service routes (Event-Driven Pattern)
+        - id: notification-service
+          uri: http://localhost:8087
+          predicates:
+            - Path=/api/notifications/**
+          filters:
+            - StripPrefix=1

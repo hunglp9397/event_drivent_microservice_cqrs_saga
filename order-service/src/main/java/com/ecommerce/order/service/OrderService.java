@@ -11,6 +11,7 @@ import reactor.core.publisher.Mono;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
@@ -18,6 +19,9 @@ public class OrderService {
 
     @Autowired
     private OrderRepository orderRepository;
+    
+    @Autowired
+    private OrderEventPublisher eventPublisher;
 
     private final WebClient webClient;
 
@@ -126,5 +130,34 @@ public class OrderService {
         public void setName(String name) { this.name = name; }
         public void setPrice(BigDecimal price) { this.price = price; }
         public void setStockQuantity(Integer stockQuantity) { this.stockQuantity = stockQuantity; }
+    }
+    
+    private static class UserInfo {
+        private Long id;
+        private String name;
+        private String email;
+        private String address;
+        
+        public String getName() { return name; }
+        public String getEmail() { return email; }
+        public void setName(String name) { this.name = name; }
+        public void setEmail(String email) { this.email = email; }
+    }
+    
+    private UserInfo getUserInfo(Long userId) {
+        Map<String, Object> user = webClient.get()
+            .uri("http://localhost:8081/users/" + userId)
+            .retrieve()
+            .bodyToMono(Map.class)
+            .block();
+        
+        if (user == null) {
+            throw new RuntimeException("User not found: " + userId);
+        }
+        
+        UserInfo userInfo = new UserInfo();
+        userInfo.setName((String) user.get("name"));
+        userInfo.setEmail((String) user.get("email"));
+        return userInfo;
     }
 }

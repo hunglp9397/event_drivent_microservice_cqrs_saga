@@ -18,7 +18,12 @@ spring:
         dialect: org.hibernate.dialect.MySQLDialect
         format_sql: true
 
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+
 logging:
   level:
     com.ecommerce: DEBUG
     org.springframework.web: INFO
+    org.springframework.kafka: INFO
