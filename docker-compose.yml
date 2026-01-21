@@ -69,8 +69,26 @@ services:
       timeout: 5s
       retries: 5
 
+  # Product CQRS Service Database (Read/Write Separation)
+  product-cqrs-db:
+    image: mysql:8.0
+    container_name: product-cqrs-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: productcqrs_writedb
+    ports:
+      - "3310:3306"
+    volumes:
+      - product-cqrs-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 volumes:
   user-db-data:
   product-db-data:
   order-db-data:
   sales-report-db-data:
+  product-cqrs-db-data:

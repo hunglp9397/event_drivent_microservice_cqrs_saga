@@ -4,8 +4,9 @@
 
 ### Project 1: Database-per-Service Pattern ✅
 ### Project 2: API Composition Pattern ✅
-### Project 3: Materialized View Pattern ✅ (NEW!)
-### Project 4-8: Coming soon...
+### Project 3: Materialized View Pattern ✅
+### Project 4: CQRS Pattern ✅ (NEW!)
+### Project 5-8: Coming soon...
 
 ---
 
@@ -404,6 +405,115 @@ curl "http://localhost:8080/api/sales-reports/top-products?startDate=2024-01-01&
 ### 📚 Tài liệu chi tiết
 
 Xem `PROJECT3_MATERIALIZED_VIEW.md` để hiểu chi tiết về Materialized View Pattern.
+
+---
+
+## 🎯 Project 4: CQRS Pattern
+
+### 📋 Tổng quan
+
+Project 4 minh họa **CQRS Pattern (Command Query Responsibility Segregation)** - tách riêng Command (write) và Query (read) models để tối ưu từng operation riêng biệt.
+
+### 🏗️ Kiến trúc
+
+- **Product CQRS Service** (Port 8086): Service với separate Command và Query sides
+- **Write Model**: Normalized model, source of truth, optimized for writes
+- **Read Model**: Denormalized model, optimized for reads với indexes
+- **Event Sync**: Events để sync write model changes -> read model
+
+### 🚀 Cách chạy Project 4
+
+1. **Khởi động databases:**
+   ```bash
+   docker-compose up -d
+   ```
+   Sẽ có thêm database `product-cqrs-db` (port 3310)
+
+2. **Chạy Product CQRS Service:**
+   ```bash
+   cd product-cqrs-service
+   mvn spring-boot:run
+   ```
+
+### 📡 API Endpoints
+
+#### Commands (Write Operations)
+
+**Create Product:**
+```bash
+curl -X POST http://localhost:8080/api/cqrs/products/commands \
+  -H "Content-Type: application/json" \
+  -d '{
+    "sku": "LAP-001",
+    "name": "Laptop Gaming",
+    "description": "High performance gaming laptop",
+    "price": 15000000,
+    "stockQuantity": 10,
+    "status": "ACTIVE"
+  }'
+```
+
+**Update Product:**
+```bash
+curl -X PUT http://localhost:8080/api/cqrs/products/commands/1 \
+  -H "Content-Type: application/json" \
+  -d '{
+    "price": 14000000,
+    "stockQuantity": 5
+  }'
+```
+
+**Delete Product:**
+```bash
+curl -X DELETE http://localhost:8080/api/cqrs/products/commands/1
+```
+
+#### Queries (Read Operations)
+
+**Get All Products:**
+```bash
+curl http://localhost:8080/api/cqrs/products/queries
+```
+
+**Search Products:**
+```bash
+curl "http://localhost:8080/api/cqrs/products/queries/search?keyword=laptop"
+```
+
+**Get Products by Price Range:**
+```bash
+curl "http://localhost:8080/api/cqrs/products/queries/price?minPrice=10000000&maxPrice=20000000"
+```
+
+**Get Low Stock Products:**
+```bash
+curl "http://localhost:8080/api/cqrs/products/queries/low-stock?threshold=10"
+```
+
+### 🎓 Điểm học được
+
+1. **CQRS Pattern**: Tách riêng Command và Query models
+2. **Event-Driven Sync**: Dùng events để sync write -> read
+3. **Model Optimization**: Mỗi model optimized cho mục đích riêng
+4. **Eventual Consistency**: Read model có thể stale một chút nhưng performance tốt hơn
+
+### ⚡ Performance Benefits
+
+- ✅ **Optimized Reads**: Read model có indexes và denormalized fields
+- ✅ **Optimized Writes**: Write model simple và normalized
+- ✅ **Independent Scale**: Scale read/write độc lập
+- ✅ **Flexibility**: Có thể thay đổi read model không ảnh hưởng write
+
+### ⚠️ Trade-offs
+
+- ✅ **Better Performance**: Reads và writes đều optimized
+- ✅ **Independent Scaling**: Scale độc lập
+- ❌ **Complexity**: Tăng complexity (2 models, events)
+- ❌ **Eventual Consistency**: Read model có thể stale
+
+### 📚 Tài liệu chi tiết
+
+Xem `PROJECT4_CQRS.md` để hiểu chi tiết về CQRS Pattern.
 
 ### 📚 Tài liệu tham khảo
 

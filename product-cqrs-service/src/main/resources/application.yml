@@ -1,0 +1,30 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: product-cqrs-service
+  
+  # Write Database (Command Side)
+  datasource:
+    url: jdbc:mysql://localhost:3310/productcqrs_writedb?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  # Read Database (Query Side) - Separate datasource
+  # In a real scenario, you might want to use separate DataSource beans
+  # For simplicity, we use the same DB but different schemas/tables
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+logging:
+  level:
+    com.ecommerce: DEBUG
+    org.springframework.web: INFO

@@ -46,3 +46,18 @@ spring:
             - Path=/api/sales-reports/**
           filters:
             - StripPrefix=1
+
+        # Product CQRS Service routes (CQRS Pattern)
+        - id: product-cqrs-service-commands
+          uri: http://localhost:8086
+          predicates:
+            - Path=/api/cqrs/products/commands/**
+          filters:
+            - StripPrefix=2
+
+        - id: product-cqrs-service-queries
+          uri: http://localhost:8086
+          predicates:
+            - Path=/api/cqrs/products/queries/**
+          filters:
+            - StripPrefix=2
