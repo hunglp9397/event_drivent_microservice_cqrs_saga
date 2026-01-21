@@ -1,5 +1,13 @@
 # Event-Driven Microservices Learning Project
 
+## 📚 Projects Overview
+
+### Project 1: Database-per-Service Pattern ✅
+### Project 2: API Composition Pattern ✅ (NEW!)
+### Project 3-8: Coming soon...
+
+---
+
 ## 🎯 Project 1: Database-per-Service Pattern
 
 Đây là project đầu tiên trong lộ trình học Event-Driven Microservices patterns. Project này minh họa **Database-per-Service Pattern** - mỗi microservice có database riêng, độc lập với nhau.
@@ -231,10 +239,80 @@ curl http://localhost:8080/api/orders/1
 ### 🔄 Next Steps
 
 Sau khi hiểu rõ project này, bạn sẽ học:
-- **Project 2:** API Composition Pattern - Aggregate data hiệu quả hơn
+- ✅ **Project 2:** API Composition Pattern - Aggregate data hiệu quả hơn (ĐÃ CÓ!)
 - **Project 3:** Materialized View Pattern - Tối ưu read operations
 - **Project 4:** CQRS Pattern - Tách read/write models
 - Và các patterns nâng cao hơn...
+
+---
+
+## 🎯 Project 2: API Composition Pattern
+
+### 📋 Tổng quan
+
+Project 2 minh họa **API Composition Pattern** - aggregate data từ nhiều services (User, Product, Order) thành một response đầy đủ.
+
+### 🏗️ Kiến trúc
+
+- **Order History Service** (Port 8084): Service compose data từ 3 services khác
+- Sử dụng **Spring Cloud OpenFeign** để gọi các services
+- Aggregate data từ User, Product, Order services
+
+### 🚀 Cách chạy Project 2
+
+1. **Chạy các services từ Project 1:**
+   ```bash
+   # User Service (8081)
+   cd user-service && mvn spring-boot:run
+   
+   # Product Service (8082)
+   cd product-service && mvn spring-boot:run
+   
+   # Order Service (8083)
+   cd order-service && mvn spring-boot:run
+   
+   # API Gateway (8080)
+   cd api-gateway && mvn spring-boot:run
+   ```
+
+2. **Chạy Order History Service:**
+   ```bash
+   cd order-history-service
+   mvn spring-boot:run
+   ```
+
+### 📡 API Endpoints
+
+#### Get Order History (Composed)
+```bash
+curl http://localhost:8080/api/order-history/1
+```
+
+**Response:** Order với user info và product details đầy đủ
+
+#### Get User Order History
+```bash
+curl http://localhost:8080/api/order-history/user/1
+```
+
+**Response:** List of orders với user và product details
+
+### 🎓 Điểm học được
+
+1. **API Composition**: Aggregate data từ nhiều services
+2. **Feign Client**: Sử dụng Spring Cloud OpenFeign
+3. **Service Communication**: Sync communication giữa services
+4. **DTO Composition**: Compose responses từ nhiều sources
+
+### ⚠️ Limitations
+
+- **Network Latency**: Nhiều HTTP calls có thể chậm
+- **Error Propagation**: Nếu 1 service fail, composition fail
+- **Performance**: Sequential calls không tối ưu
+
+### 📚 Tài liệu chi tiết
+
+Xem `PROJECT2_API_COMPOSITION.md` để hiểu chi tiết về API Composition Pattern.
 
 ### 📚 Tài liệu tham khảo
 
